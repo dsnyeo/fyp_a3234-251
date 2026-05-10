@@ -1,0 +1,45 @@
+class AffectDataset(torch.utils.data.Dataset):
+    """
+      # #################### AffecNet EmoLabel (8 categories) ################
+        # 0: Neutral,
+        # 1: Happiness,
+        # 2: Sadness,
+        # 3: Surprise,
+        # 4: Fear,
+        # 5: Disgust,
+        # 6: Anger,
+        # 7: Contempt,
+        # others excluding 8: None, # 9: Uncertain, # 10: No-Face
+    """
+
+    def __init__(self, data_path, annotaion_path, transform=None, is_train=True):
+        # self.affectnet_path = args.affectnet_path
+        self.affectnet_path = data_path
+        self.transform = transform
+
+        name_c = 0
+        label_c = 1
+        dataset = pd.read_csv(annotaion_path, sep=' ', header=None)
+        # dataset = df[df[name_c].str.startswith('train')]
+        print(dataset.groupby([1]).size())
+
+        self.label = dataset.iloc[:, label_c].values
+        images_names = dataset.iloc[:, name_c].values
+        self.image_paths = []
+
+        for f in images_names:
+            file_name = os.path.join(self.affectnet_path, f)
+            self.image_paths.append(file_name)
+        self.is_train = is_train
+    def __len__(self):
+        return len(self.image_paths)
+    def get_labels(self):
+        return self.label
+    def __getitem__(self, idx):
+        label = self.label[idx]
+        image = cv2.imread(self.image_paths[idx])
+        image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+
+        if self.transform is not None:
+            image = self.transform(image)
+        return image, label, idx, {}

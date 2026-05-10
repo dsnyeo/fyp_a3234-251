@@ -1,0 +1,18 @@
+# Dataset files
+finetune/data/
+*.parquet
+
+# Model checkpoints / weights
+*.pth
+*.pt
+*.ckpt
+*.pkl
+
+# Large experiment outputs
+Original_ViT_Checkpoints/
+cross_eval_saved/
+checkpoints/
+ckpts/
+outputs/
+logs/
+wandb/

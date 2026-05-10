@@ -1,0 +1,53 @@
+#For 8 frames
+python visualize_s4d_ar_display8.py \
+  --ckpt /projects/dyeo022/S4D/Original_ViT_Checkpoints/dfew_split5_checkpoint.pth \
+  --model vitmoe_base_patch16_160 \
+  --moe_type moe_adapters \
+  --moe_layers 6 \
+  --num_experts 8 \
+  --top_k 2 \
+  --data_path /projects/dyeo022/DFEW/DFEW/Clip/clip_224x224 \
+  --test_label_path "/projects/dyeo022/S4D/finetune/data/DFEW/EmoLabel_DataSplit/test(single-labeled)/test_set_3.csv" \
+  --video_id 06316 \
+  --input_size 160 \
+  --short_side_size 160 \
+  --num_frames 16 \
+  --display_frames 8 \
+  --tubelet_size 2 \
+  --gamma 1.5 \
+  --cmap turbo \
+  --alpha 0.45 \
+  --out s4d_compare_matched_8shown.png
+
+#For 16 frames
+python visualize_s4d_ar.py \
+  --ckpt /projects/dyeo022/S4D/Original_ViT_Checkpoints/dfew_split5_checkpoint.pth \
+  --model vitmoe_base_patch16_160 \
+  --moe_type moe_adapters \
+  --moe_layers 6 \
+  --num_experts 8 \
+  --top_k 2 \
+  --data_path /projects/dyeo022/DFEW/DFEW/Clip/clip_224x224 \
+  --test_label_path "/projects/dyeo022/S4D/finetune/data/DFEW/EmoLabel_DataSplit/test(single-labeled)/test_set_3.csv" \
+  --video_id 06316 \
+  --input_size 160 \
+  --short_side_size 160 \
+  --num_frames 16 \
+  --tubelet_size 2 \
+  --gamma 1.5 \
+  --cmap turbo \
+  --alpha 0.45 \
+  --out s4d_compare_matched.png
+
+#For CLIP S4D, select 8 frames
+python visualize_s4dclip_cls_ar_display8.py \
+  --frames_dir /projects/dyeo022/DFEW/DFEW/Clip/clip_224x224/06316 \
+  --ckpt /projects/dyeo022/S4D/Base/base_uf6_checkpoint.pth \
+  --num_frames 16 \
+  --display_indices 1,3,5,7,9,11,13,16 \
+  --temporal_pool mean \
+  --gate_type frame \
+  --rollout_mode mean \
+  --panel_scale 4.5 \
+  --save_dpi 400 \
+  --out newclip_8_frames_demo.png
